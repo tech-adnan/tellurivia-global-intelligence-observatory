@@ -1,0 +1,12 @@
+import { chromium } from "@playwright/test";
+const [url, out, w = "1440", h = "900", wait = "6000"] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const page = await browser.newPage({ viewport: { width: +w, height: +h }, reducedMotion: process.env.REDUCED ? "reduce" : "no-preference" });
+const logs = [];
+page.on("console", (m) => { if (["error", "warning"].includes(m.type())) logs.push(`${m.type()}: ${m.text()}`); });
+page.on("pageerror", (e) => logs.push(`pageerror: ${e.message}`));
+await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+await page.waitForTimeout(+wait);
+await page.screenshot({ path: out, fullPage: !!process.env.FULL, timeout: 90000 });
+console.log(logs.slice(0, 15).join("\n") || "no console errors");
+await browser.close();

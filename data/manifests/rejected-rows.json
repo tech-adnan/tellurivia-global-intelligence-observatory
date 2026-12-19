@@ -1,7 +1,8 @@
 {
-  "releaseId": "2026-12-19.30bff21b",
+  "releaseId": "2026-12-19.a2c76cd2",
   "counts": {
-    "unrecognised entity code": 25
+    "unrecognised entity code": 25,
+    "non-positive value for a strictly positive quantity (treated as unrecorded)": 194
   },
   "sample": [
     {
@@ -203,6 +204,1558 @@
       "field": "iso_code",
       "value": "Netherlands Antilles",
       "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2011",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2000",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2001",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2002",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2003",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2004",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2005",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2006",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2007",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2008",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2009",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2010",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2011",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2000",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2001",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2002",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2003",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2004",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2005",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2006",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2007",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2008",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2009",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2010",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2011",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2012",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2013",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2014",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2015",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2016",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2017",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2018",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2019",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2020",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2021",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2022",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2023",
+      "field": "primary_energy_consumption",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "guf",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "glp",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2011",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mtq",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2000",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2001",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2002",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2003",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2004",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2005",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2006",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2007",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2008",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2009",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2010",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2011",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "mnp",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "reu",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2000",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2001",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2002",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2003",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2004",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2005",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2006",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2007",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2008",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2009",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2010",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2011",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2012",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2013",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2014",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2015",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2016",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2017",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2018",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2019",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2020",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2021",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2022",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "tuv",
+      "year": "2023",
+      "field": "energy_per_capita",
+      "value": "0",
+      "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
     }
   ]
 }

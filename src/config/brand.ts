@@ -50,7 +50,7 @@ export const brand: BrandConfig = {
   exportFilePrefix: "tellurivia",
   assets: {
     logoPrimary: "/brand/tellurivia-logo-transparent.png",
-    logoDark: "/brand/tellurivia-logo-dark.png",
+    logoDark: "/brand/tellurivia-logo-transparent.png",
     logoLight: "/brand/tellurivia-logo-light.png",
     symbol: "/brand/tellurivia-symbol.png",
     favicon: "/favicon.ico",

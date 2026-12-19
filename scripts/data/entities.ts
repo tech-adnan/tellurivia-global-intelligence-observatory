@@ -9,7 +9,9 @@ import { createRequire } from "node:module";
 import type { Entity } from "../../src/lib/data/schemas";
 
 const require = createRequire(import.meta.url);
-const topology = require("world-atlas/countries-50m.json") as Topology<{ countries: GeometryCollection<{ name: string }> }>;
+type CountriesTopology = Topology<{ countries: GeometryCollection<{ name: string }> }>;
+const topology = require("world-atlas/countries-50m.json") as CountriesTopology;
+export const topology110m = require("world-atlas/countries-110m.json") as CountriesTopology;
 
 /** Entities whose international status is contested. Neutral wording; presence ≠ position. */
 const CONTESTED: Record<string, string> = {
@@ -101,22 +103,27 @@ export function buildEntities(): EntityBuild {
 
   const unmappedGeo = geoms
     .filter((g) => g.id == null)
-    .map((g) => ({ featureId: null, name: g.properties?.name ?? "?", reason: NE_NAME_TO_ENTITY[g.properties?.name ?? ""] ? "mapped explicitly" : "no data entity (see boundaries.md)" }));
+    .map((g) => {
+      const name = nameOf(g);
+      return { featureId: null, name, reason: NE_NAME_TO_ENTITY[name] ? "mapped explicitly" : "no data entity (see boundaries.md)" };
+    });
 
   return { entities: entities.sort((a, b) => a.name.localeCompare(b.name)), byIso3, unmappedGeo };
 }
 
 /** Annotates the topology with canonical entity ids and returns it for publication. */
-export function buildBoundaryTopology(entities: Entity[]) {
+export function buildBoundaryTopology(entities: Entity[], source: CountriesTopology = topology) {
   const byGeo = new Map<string, string>();
   for (const e of entities) for (const g of e.geoFeatureIds) byGeo.set(g, e.id);
-  const t = structuredClone(topology);
+  const t = structuredClone(source);
   for (const g of t.objects.countries.geometries) {
-    const key = g.id != null ? String(g.id) : `ne:${g.properties?.name}`;
-    const entityId = byGeo.get(key) ?? (g.id == null ? NE_NAME_TO_ENTITY[g.properties?.name ?? ""] ?? null : null);
-    (g.properties as Record<string, unknown>) = { name: g.properties?.name ?? "", entity: entityId };
+    const name = nameOf(g);
+    const key = g.id != null ? String(g.id) : `ne:${name}`;
+    const entityId = byGeo.get(key) ?? (g.id == null ? NE_NAME_TO_ENTITY[name] ?? null : null);
+    (g as { properties: unknown }).properties = { name, entity: entityId };
   }
   return t;
 }
 
+const nameOf = (g: { properties?: unknown }) => ((g.properties as { name?: string } | undefined)?.name ?? "");
 const round = (n: number) => Math.round(n * 1000) / 1000;

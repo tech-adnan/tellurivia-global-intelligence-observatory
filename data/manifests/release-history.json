@@ -1,14 +1,28 @@
 [
   {
     "releaseId": "2026-12-19.30bff21b",
-    "builtAt": "2026-12-19T03:55:27.599Z",
+    "builtAt": "2026-12-19T04:29:28.131Z",
     "counts": {
       "indicatorsRegistered": 60,
       "indicatorsAvailable": 35,
       "entities": 251,
-      "countriesWithData": 232,
-      "observations": 167261,
-      "rejectedRows": 25,
+      "countriesWithData": 231,
+      "observations": 167879,
+      "rejectedRows": 219,
+      "bilateralFlows": 0,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.a2c76cd2",
+    "builtAt": "2026-12-19T04:29:41.408Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 35,
+      "entities": 251,
+      "countriesWithData": 231,
+      "observations": 167879,
+      "rejectedRows": 219,
       "bilateralFlows": 0,
       "memberships": 130
     }

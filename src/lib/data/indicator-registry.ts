@@ -23,6 +23,11 @@ export type IndicatorDef = {
   /** Derived indicators are computed deterministically from other registered fields. */
   derived?: { kind: "ratio"; numerator: string; denominator: string; factor: number } | { kind: "growth"; of: string };
   validRange?: [number, number];
+  /**
+   * Quantity that cannot be zero for an inhabited entity (total energy use, population, output).
+   * A published 0 is treated as an unrecorded value and rejected, never shown as an observation.
+   */
+  strictlyPositive?: boolean;
   statusRules?: StatusRule[];
   comparability?: string[];
   limitations?: string[];
@@ -130,8 +135,8 @@ export const INDICATORS: IndicatorDef[] = [
   },
 
   // ───────────── Energy ─────────────
-  { id: "energy.primary_energy_consumption", name: "Primary energy consumption", shortName: "Primary energy", domain: "energy", definition: "Total primary energy consumed, all sources.", unit: "terawatt-hours", unitShort: "TWh", precision: 0, scale: "log", palette: "sequential", sourceId: "owid-energy", sourceField: "primary_energy_consumption", comparability: [SUBSTITUTION_NOTE], featured: true },
-  { id: "energy.energy_per_capita", name: "Primary energy consumption per capita", shortName: "Energy per capita", domain: "energy", definition: "Primary energy consumption divided by population.", unit: "kilowatt-hours per person", unitShort: "kWh/person", precision: 0, scale: "log", palette: "sequential", sourceId: "owid-energy", sourceField: "energy_per_capita", comparability: [SUBSTITUTION_NOTE], perCapitaOf: "energy.primary_energy_consumption", statusRules: [PER_CAPITA_PROJECTED_DENOMINATOR], featured: true },
+  { id: "energy.primary_energy_consumption", name: "Primary energy consumption", shortName: "Primary energy", domain: "energy", definition: "Total primary energy consumed, all sources.", unit: "terawatt-hours", unitShort: "TWh", precision: 0, scale: "log", palette: "sequential", sourceId: "owid-energy", strictlyPositive: true, sourceField: "primary_energy_consumption", comparability: [SUBSTITUTION_NOTE], featured: true },
+  { id: "energy.energy_per_capita", name: "Primary energy consumption per capita", shortName: "Energy per capita", domain: "energy", definition: "Primary energy consumption divided by population.", unit: "kilowatt-hours per person", unitShort: "kWh/person", precision: 0, scale: "log", palette: "sequential", sourceId: "owid-energy", strictlyPositive: true, sourceField: "energy_per_capita", comparability: [SUBSTITUTION_NOTE], perCapitaOf: "energy.primary_energy_consumption", statusRules: [PER_CAPITA_PROJECTED_DENOMINATOR], featured: true },
   { id: "energy.energy_per_gdp", name: "Energy intensity of GDP", shortName: "Energy intensity", domain: "energy", definition: "Primary energy consumption per unit of GDP (Maddison, 2011 int-$).", unit: "kilowatt-hours per international-$", unitShort: "kWh/int-$", precision: 2, scale: "linear", palette: "sequential", sourceId: "owid-energy", sourceField: "energy_per_gdp", comparability: [MADDISON_NOTE, SUBSTITUTION_NOTE] },
   { id: "energy.electricity_generation", name: "Electricity generation", shortName: "Electricity generation", domain: "energy", definition: "Total electricity generated, all sources.", unit: "terawatt-hours", unitShort: "TWh", precision: 1, scale: "log", palette: "sequential", sourceId: "owid-energy", sourceField: "electricity_generation", comparability: [ELEC_VS_ENERGY] },
   { id: "energy.electricity_demand", name: "Electricity demand", shortName: "Electricity demand", domain: "energy", definition: "Electricity generation plus net imports.", unit: "terawatt-hours", unitShort: "TWh", precision: 1, scale: "log", palette: "sequential", sourceId: "owid-energy", sourceField: "electricity_demand", comparability: [ELEC_VS_ENERGY] },

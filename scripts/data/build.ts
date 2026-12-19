@@ -8,6 +8,9 @@
 import { readFile, rm, rename } from "node:fs/promises";
 import path from "node:path";
 import { INDICATORS, type IndicatorDef } from "../../src/lib/data/indicator-registry";
+
+/** Bump when normalisation or derivation logic changes in a way that alters published values. */
+export const PIPELINE_VERSION = "1.1.0";
 import {
   CatalogSchema,
   CountryArtifactSchema,
@@ -21,7 +24,7 @@ import {
   type Source,
 } from "../../src/lib/data/schemas";
 import { INSTITUTIONS, MEMBERSHIPS } from "../../src/content/institutions";
-import { buildBoundaryTopology, buildEntities, OWID_CODE_MAP, WB_CODE_MAP } from "./entities";
+import { buildBoundaryTopology, buildEntities, OWID_CODE_MAP, topology110m, WB_CODE_MAP } from "./entities";
 import { exists, parseCsv, PUBLIC_DATA, RAW_DIR, readJson, sha256, SNAPSHOT_MANIFEST, type SnapshotRecord, writeJson, YEAR_MIN, MANIFEST_DIR } from "./lib";
 import { SOURCES } from "./sources";
 
@@ -78,8 +81,10 @@ async function main() {
         continue;
       }
       if (year < YEAR_MIN) continue;
-      const code = row.iso_code;
-      if (!code) continue; // OWID regional/income aggregates without codes are out of scope
+      // Current OWID releases publish "World" with an empty iso_code (earlier releases used OWID_WRL).
+      // The world total is the only code-less row in scope; regional/income aggregates are excluded.
+      const code = row.iso_code || (row.country === "World" ? "OWID_WRL" : "");
+      if (!code) continue;
       const entityId = OWID_CODE_MAP[code] ?? byIso3.get(code)?.id;
       if (!entityId) {
         reject({ sourceId, entity: code, year: row.year, field: "iso_code", value: row.country, reason: "unrecognised entity code" });
@@ -102,6 +107,10 @@ async function main() {
       }
     }
     const accept = (def: IndicatorDef, ent: string, year: number, v: number) => {
+      if (def.strictlyPositive && v <= 0) {
+        reject({ sourceId, entity: ent, year: String(year), field: def.sourceField, value: String(v), reason: "non-positive value for a strictly positive quantity (treated as unrecorded)" });
+        return;
+      }
       if (def.validRange && (v < def.validRange[0] || v > def.validRange[1])) {
         reject({ sourceId, entity: ent, year: String(year), field: def.sourceField, value: String(v), reason: `outside valid range ${def.validRange.join("–")}` });
         return;
@@ -168,7 +177,9 @@ async function main() {
   const years = Array.from({ length: maxYear - YEAR_MIN + 1 }, (_, i) => YEAR_MIN + i);
   const staging = PUBLIC_DATA + ".staging";
   await rm(staging, { recursive: true, force: true });
-  const snapshotChecksum = sha256(JSON.stringify(Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256))));
+  // The release id covers both the input snapshots and the transformation rules (pipeline version
+  // + indicator registry), so changing either produces a new id and invalidates cached artifacts.
+  const snapshotChecksum = sha256(JSON.stringify({ pipeline: PIPELINE_VERSION, registry: INDICATORS, inputs: Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256)) }));
   const builtAt = new Date().toISOString();
   const releaseId = `${builtAt.slice(0, 10)}.${snapshotChecksum.slice(0, 8)}`;
   const checksums: Record<string, string> = {};
@@ -253,6 +264,7 @@ async function main() {
   for (const e of entities) EntitySchema.parse(e);
   checksums["entities.json"] = await writeJson(path.join(staging, "entities.json"), { schemaVersion: SCHEMA_VERSION, releaseId, entities });
   checksums["geo/countries-50m.json"] = await writeJson(path.join(staging, "geo", "countries-50m.json"), buildBoundaryTopology(entities));
+  checksums["geo/countries-110m.json"] = await writeJson(path.join(staging, "geo", "countries-110m.json"), buildBoundaryTopology(entities, topology110m));
 
   for (const i of INSTITUTIONS) InstitutionSchema.parse(i);
   for (const mm of MEMBERSHIPS) {
