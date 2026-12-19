@@ -1,0 +1,208 @@
+{
+  "releaseId": "2026-12-19.30bff21b",
+  "counts": {
+    "unrecognised entity code": 25
+  },
+  "sample": [
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2000",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2001",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2002",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2003",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2004",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2005",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2006",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2007",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2008",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2009",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2010",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2011",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2012",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2013",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2014",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2015",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2016",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2017",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2018",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2019",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2020",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2021",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2022",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2023",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    },
+    {
+      "sourceId": "owid-energy",
+      "entity": "ANT",
+      "year": "2024",
+      "field": "iso_code",
+      "value": "Netherlands Antilles",
+      "reason": "unrecognised entity code"
+    }
+  ]
+}

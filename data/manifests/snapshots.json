@@ -1,0 +1,60 @@
+{
+  "owid-co2": {
+    "sourceId": "owid-co2",
+    "status": "ingested",
+    "retrievedAt": "2026-12-19T03:53:13.448Z",
+    "dir": "owid-co2/2026-12-19",
+    "files": [
+      {
+        "name": "owid-co2-data.csv",
+        "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+        "bytes": 15242657,
+        "sha256": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7"
+      },
+      {
+        "name": "owid-co2-codebook.csv",
+        "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-codebook.csv",
+        "bytes": 65125,
+        "sha256": "4cc6aa95fb0cae185227c4729b896540230d6773fdc34f154f3f2f9ce955d496"
+      }
+    ],
+    "detail": "Downloaded from official repository."
+  },
+  "owid-energy": {
+    "sourceId": "owid-energy",
+    "status": "ingested",
+    "retrievedAt": "2026-12-19T03:53:14.325Z",
+    "dir": "owid-energy/2026-12-19",
+    "files": [
+      {
+        "name": "owid-energy-data.csv",
+        "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+        "bytes": 9229369,
+        "sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76"
+      },
+      {
+        "name": "owid-energy-codebook.csv",
+        "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv",
+        "bytes": 45793,
+        "sha256": "3cc9b7db0d921496e2988568ce3aee5ed41f50431dd234a0663b5f0a4b2e32bb"
+      }
+    ],
+    "detail": "Downloaded from official repository."
+  },
+  "world-bank-wdi": {
+    "sourceId": "world-bank-wdi",
+    "status": "blocked",
+    "retrievedAt": null,
+    "dir": null,
+    "files": [],
+    "detail": "Blocked on 2026-12-19: Host unreachable from this environment (network policy or outage): api.worldbank.org — fetch failed"
+  },
+  "un-comtrade": {
+    "sourceId": "un-comtrade",
+    "status": "blocked",
+    "retrievedAt": null,
+    "dir": null,
+    "files": [],
+    "detail": "Blocked on 2026-12-19: Host unreachable from this environment (network policy or outage): comtradeapi.un.org — fetch failed"
+  }
+}

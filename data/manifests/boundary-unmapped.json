@@ -1,0 +1,27 @@
+[
+  {
+    "featureId": null,
+    "name": "Somaliland",
+    "reason": "no data entity (see boundaries.md)"
+  },
+  {
+    "featureId": null,
+    "name": "Kosovo",
+    "reason": "mapped explicitly"
+  },
+  {
+    "featureId": null,
+    "name": "N. Cyprus",
+    "reason": "no data entity (see boundaries.md)"
+  },
+  {
+    "featureId": null,
+    "name": "Indian Ocean Ter.",
+    "reason": "no data entity (see boundaries.md)"
+  },
+  {
+    "featureId": null,
+    "name": "Siachen Glacier",
+    "reason": "no data entity (see boundaries.md)"
+  }
+]

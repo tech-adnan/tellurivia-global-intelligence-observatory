@@ -1,0 +1,16 @@
+[
+  {
+    "releaseId": "2026-12-19.30bff21b",
+    "builtAt": "2026-12-19T03:55:27.599Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 35,
+      "entities": 251,
+      "countriesWithData": 232,
+      "observations": 167261,
+      "rejectedRows": 25,
+      "bilateralFlows": 0,
+      "memberships": 130
+    }
+  }
+]
