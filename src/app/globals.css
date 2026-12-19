@@ -24,7 +24,7 @@
   --border-strong: #34465d;
   --text-primary: var(--pal-lunar-white);
   --text-secondary: #b4bfcd;
-  --text-muted: #8f9cae; /* 6.4:1 on deep space */
+  --text-muted: #8f9cae; /* 7.1:1 on deep space */
   --accent: var(--pal-intelligence-blue);
   --accent-2: var(--pal-signal-teal);
   --accent-3: var(--pal-data-amber);

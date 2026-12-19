@@ -12,7 +12,7 @@ import { activeMembers, defaultYear, DEFAULT_INDICATOR, fmt } from "@/lib/indica
 import { latest, median, rank, valueAt } from "@/lib/series";
 import { statusFor } from "@/lib/status";
 import { focusAltitude } from "@/lib/geo/sphere";
-import { useReducedMotion, useWebGL } from "@/lib/hooks";
+import { useMediaQuery, useReducedMotion, useWebGL } from "@/lib/hooks";
 import { DOMAINS } from "@/lib/data/indicator-registry";
 import { ChoroplethMap, topologyToFeatures } from "@/components/maps/ChoroplethMap";
 import type { GlobeArc, GlobeFocus } from "@/components/maps/GlobeView";
@@ -172,6 +172,8 @@ function Workspace({ catalog, entities, inst, features }: { catalog: Catalog; en
     return all.filter((y) => !yearsWithData.includes(y));
   }, [catalog, yearsWithData]);
 
+  // One instance of the layer controls at a time (sidebar on desktop, drawer below lg) so form ids stay unique.
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const layerPanel = (
     <div className="space-y-5">
       <div>
@@ -256,7 +258,7 @@ function Workspace({ catalog, entities, inst, features }: { catalog: Catalog; en
           <p className="mb-5 text-xs text-ink-3">
             Release <span className="tabular">{catalog.release.releaseId}</span> · {available.length} indicators
           </p>
-          {layerPanel}
+          {isDesktop && layerPanel}
         </aside>
 
         {/* Viewport */}
@@ -284,7 +286,7 @@ function Workspace({ catalog, entities, inst, features }: { catalog: Catalog; en
             </div>
           </div>
           <div id="ex-drawer" hidden={!panelOpen} className="border-b border-line p-4 lg:hidden">
-            {layerPanel}
+            {!isDesktop && layerPanel}
           </div>
           <div className="relative min-h-[min(68vh,560px)] flex-1 overflow-hidden lg:min-h-[360px]">
             {artifact.status === "error" && (

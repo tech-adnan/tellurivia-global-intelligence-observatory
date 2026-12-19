@@ -79,6 +79,7 @@ export const ChoroplethMap = memo(function ChoroplethMap({ fill, selected, highl
               <path
                 key={`${id ?? f.properties.name}-${i}`}
                 d={path(f) ?? ""}
+                data-id={id ?? undefined}
                 fill={c === MISSING_FILL ? `url(#hatch-${resolution})` : c}
                 fillOpacity={dim ? 0.25 : 1}
                 stroke={isSel ? "var(--pal-lunar-white)" : "#0a121c"}

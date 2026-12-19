@@ -15,7 +15,21 @@
   },
   {
     "releaseId": "2026-12-19.a2c76cd2",
-    "builtAt": "2026-12-19T04:29:41.408Z",
+    "builtAt": "2026-12-19T04:40:59.559Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 35,
+      "entities": 251,
+      "countriesWithData": 231,
+      "observations": 167879,
+      "rejectedRows": 219,
+      "bilateralFlows": 0,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.2bf165a6",
+    "builtAt": "2026-12-19T04:41:08.448Z",
     "counts": {
       "indicatorsRegistered": 60,
       "indicatorsAvailable": 35,

@@ -179,7 +179,7 @@ async function main() {
   await rm(staging, { recursive: true, force: true });
   // The release id covers both the input snapshots and the transformation rules (pipeline version
   // + indicator registry), so changing either produces a new id and invalidates cached artifacts.
-  const snapshotChecksum = sha256(JSON.stringify({ pipeline: PIPELINE_VERSION, registry: INDICATORS, inputs: Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256)) }));
+  const snapshotChecksum = sha256(JSON.stringify({ pipeline: PIPELINE_VERSION, registry: INDICATORS, institutions: [INSTITUTIONS, MEMBERSHIPS], inputs: Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256)) }));
   const builtAt = new Date().toISOString();
   const releaseId = `${builtAt.slice(0, 10)}.${snapshotChecksum.slice(0, 8)}`;
   const checksums: Record<string, string> = {};

@@ -1,0 +1,75 @@
+# TELLURIVIA — Apache configuration for static hosting (e.g. Hostinger shared hosting).
+# Copied verbatim into out/ by `next build`. Requires mod_headers, mod_rewrite, mod_expires
+# (all enabled on Hostinger shared plans at the time of writing; verify on your plan).
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ── Routing ───────────────────────────────────────────────────────────────
+# Pages are exported as /route/index.html (trailingSlash: true). Add the slash for directory
+# routes, then serve the generated 404 page for anything that does not exist.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force HTTPS once a certificate is active on the domain (uncomment after verifying SSL).
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [L,R=301]
+</IfModule>
+ErrorDocument 404 /404.html
+
+# ── MIME types ────────────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/json .json
+  AddType text/plain .txt
+  AddType image/x-icon .ico
+</IfModule>
+
+# ── Security headers ──────────────────────────────────────────────────────
+# CSP exception (documented in docs/deployment/hostinger.md): a static export cannot use per-request
+# nonces, and Next.js inlines its bootstrap/RSC payload scripts, so script-src needs 'unsafe-inline'.
+# React inline style attributes (chart widths, legend gradients) need style-src 'unsafe-inline'.
+# Everything else is same-origin only: no third-party scripts, fonts, analytics or APIs.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Enable only after HTTPS is confirmed working on the final domain:
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ── Caching ───────────────────────────────────────────────────────────────
+# Content-hashed build assets (/_next/static) never change for a given URL.
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Data artifacts keep stable paths across releases; revalidate after one hour.
+  <ElseIf "%{REQUEST_URI} =~ m#^/data/#">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </ElseIf>
+  <ElseIf "%{REQUEST_URI} =~ m#^/brand/#">
+    Header set Cache-Control "public, max-age=604800"
+  </ElseIf>
+  # HTML and RSC payloads: always revalidate so a new release is picked up immediately.
+  <ElseIf "%{REQUEST_URI} =~ m#(\.html|\.txt|/)$#">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </ElseIf>
+</IfModule>
+
+# ── Compression ───────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# Never serve dotfiles (e.g. a stray .env or this file itself).
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
