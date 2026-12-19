@@ -22,7 +22,7 @@ Implemented techniques: static prerendering, route-level code splitting, lazy We
 
 ## Accessibility
 
-Automated: axe-core finds **no serious or critical WCAG 2.1 A/AA violations** on seven key routes (see test report).
+Automated: axe-core finds **no serious or critical WCAG 2.1 A/AA violations** on eight key routes (see test report).
 
 Implemented:
 - Skip link, landmarks, one `h1` per page (verified on 18 routes), logical heading order.

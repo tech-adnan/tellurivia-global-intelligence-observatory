@@ -14,3 +14,6 @@ The directive prefers the World Bank for broad indicator coverage and UN Comtrad
 - Energy, environment and part of economy/demographics are well covered; technology and bilateral trade are not.
 - Trade appears only through OWID's consumption-based CO₂ accounts ("CO₂ embedded in trade"), labelled as such.
 - Once the hosts are reachable, `pnpm data:all` populates the pending indicators without code changes.
+
+## Update (2026-12-19, later the same day)
+Network access to the three hosts was granted. Five World Bank series were ingested before the World Bank API began returning HTTP 502 for all uncached queries; the remaining 20 stay pending. The UN Comtrade 2024 extract (12 reporters) was acquired; publication is gated by `TELLURIVIA_PUBLISH_COMTRADE=1` pending the redistribution decision.

@@ -94,3 +94,37 @@ describe("institution register", () => {
     }
   });
 });
+
+describe("bilateral trade extract", () => {
+  const p = path.join(DATA, "trade", "flows.json");
+  it.runIf(existsSync(p))("validates, keeps direction and never double-counts mirror flows", async () => {
+    const { TradeFlowsArtifactSchema } = await import("@/lib/data/schemas");
+    const art = TradeFlowsArtifactSchema.parse(read("trade/flows.json"));
+    expect(art.attribution).toBe("Source: UN Comtrade");
+    const seen = new Set<string>();
+    for (const f of art.flows) {
+      expect(art.reporters).toContain(f.reporter);
+      expect(f.partner).not.toBe(f.reporter);
+      const key = `${f.reporter}|${f.partner}|${f.direction}`;
+      expect(seen.has(key), key).toBe(false); // one record per reporter, partner and direction
+      seen.add(key);
+      if (f.direction === "export") expect(["FOB", "unknown"]).toContain(f.valuation);
+      else expect(["CIF", "unknown"]).toContain(f.valuation);
+    }
+    // Partner flows never exceed the reporter's own World total.
+    for (const r of art.reporters) {
+      for (const dir of ["export", "import"] as const) {
+        const total = art.totals[r]?.[dir];
+        if (total == null) continue;
+        const sum = art.flows.filter((f) => f.reporter === r && f.direction === dir).reduce((a, f) => a + (f.value ?? 0), 0);
+        expect(sum, `${r} ${dir}`).toBeLessThanOrEqual(total * 1.001);
+      }
+    }
+  });
+
+  it("release counts match the published extract", () => {
+    const release = ReleaseSchema.parse(read("release.json"));
+    const flows = existsSync(p) ? (read("trade/flows.json").flows as unknown[]).length : 0;
+    expect(release.counts.bilateralFlows).toBe(flows);
+  });
+});

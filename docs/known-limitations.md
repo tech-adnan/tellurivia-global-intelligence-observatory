@@ -1,7 +1,8 @@
 # Known limitations (v1.0)
 
 ## Data
-- **World Bank WDI and UN Comtrade were unreachable** from the build environment. 25 registered indicators (GDP in current US$, trade openness, internet use, mobile subscriptions, R&D, life expectancy, urbanisation, etc.) and all bilateral trade flows are **pending acquisition**. The Technology domain therefore has no live indicators, and Trade is represented only by consumption-based CO₂ accounts.
+- **20 of 25 World Bank WDI series are pending**: the World Bank API returned HTTP 502 for every uncached query on 2026-12-19. Pending include unemployment, exports/imports, trade openness, FDI, electricity access, urbanisation, life expectancy, fertility, age structure, population density, internet use, mobile and broadband subscriptions, R&D and forest area. The Technology domain therefore has no live indicators yet. Re-run `pnpm data:fetch world-bank-wdi && pnpm data:build` when the API recovers.
+- **UN Comtrade bilateral flows are acquired but not published** until the redistribution basis is confirmed. Coverage, once published, is 12 reporters for 2024 (reporter-side values only; mirror flows are not reconciled). Until then, the Trade domain shows OWID consumption-based CO₂ accounts only.
 - Economic output uses Maddison Project GDP (PPP, constant 2011 int-$) via OWID, which ends in 2022.
 - Latest values differ by indicator (2022–2025). Profiles show each value's own year; they are not a single-year snapshot.
 - OWID population after 2024 is a UN WPP projection and is labelled `projected`.

@@ -40,7 +40,7 @@ export function RankingBars({ rows, format, max, caption, color = "var(--accent)
                 <div className="h-2 flex-1 rounded-sm bg-sunken">
                   <div className="h-2 rounded-sm" style={{ width: `${Math.max(1, (Math.abs(r.value) / hi) * 100)}%`, background: color, opacity: r.value < 0 ? 0.55 : 1 }} />
                 </div>
-                <span className="tabular w-28 shrink-0 text-right text-xs text-ink">{format(r.value)}</span>
+                <span className="tabular min-w-28 shrink-0 whitespace-nowrap text-right text-xs text-ink">{format(r.value)}</span>
               </div>
             </td>
             <td className="tabular w-12 py-1.5 pl-2 text-right align-middle text-xs text-ink-3">{r.year}</td>

@@ -1,8 +1,11 @@
 {
-  "releaseId": "2026-12-19.2bf165a6",
+  "releaseId": "2026-12-19.9dc044f9",
   "counts": {
     "unrecognised entity code": 25,
-    "non-positive value for a strictly positive quantity (treated as unrecorded)": 194
+    "non-positive value for a strictly positive quantity (treated as unrecorded)": 194,
+    "aggregate or unrecognised entity code": 5720,
+    "partner is an area/aggregate or unrecognised (e.g. 'Areas, nes')": 79,
+    "partner equals reporter (own goods returned); not a bilateral flow": 7
   },
   "sample": [
     {
@@ -1756,6 +1759,654 @@
       "field": "energy_per_capita",
       "value": "0",
       "reason": "non-positive value for a strictly positive quantity (treated as unrecorded)"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2025",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.27011140706665",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2024",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.77085731915833",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2023",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "7.39918558080626",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2022",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "10.8834775726017",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2021",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "6.82472709282066",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2020",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.19162942092851",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2019",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.10285075461155",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2018",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.68980646776329",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2017",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "6.22137528933117",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2016",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "6.44687722255584",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2015",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.09856164363686",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2014",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.52581923392517",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2013",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.74883133553453",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2012",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "9.15870843167905",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2011",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.97120640995788",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2010",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.53753791645675",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2009",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.95421802392945",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2008",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "12.5666446595156",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2007",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.45077480634999",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2006",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.89816380214032",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2005",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.55803802239777",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2004",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.02342068616285",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2003",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "7.44970014007365",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2002",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.76375520313542",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2001",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.84035398311557",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFE",
+      "year": "2000",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.6014851485149",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2025",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.7676660900348",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2024",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.60804426950566",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2023",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.22116801324002",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2022",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "7.94925143524016",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2021",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.77930827232231",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2020",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.49037783931948",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2019",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.98309228487231",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2018",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.78404994832044",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2017",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.72548602374731",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2016",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.48741550755545",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2015",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.13081738058791",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2014",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.76843582146223",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2013",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.43920076104126",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2012",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.57837463515948",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2011",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.01869907534491",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2010",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.78484420477113",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2009",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.2824403758932",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2008",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "8.45297623326754",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2007",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.60736767984595",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2006",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.4158998416956",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2005",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.63163351357613",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2004",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "0.694336305945757",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2003",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.76090410099628",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2002",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.18869330220589",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2001",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.36152914007256",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "AFW",
+      "year": "2000",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.53077516737996",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2025",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.65721708530639",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2024",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.30890057183498",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2023",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.00025877060151",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2022",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "5.17222088647605",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2021",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.86833027751019",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2020",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.44703656998741",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2019",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.33601568147655",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2018",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.31243007453272",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2017",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.06932928164424",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2016",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.53956037766539",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2015",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.83135233156368",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2014",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.89947905006057",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2013",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.22197756829293",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2012",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.61184432206639",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2011",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.7531638888563",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2010",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.91106195534028",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2009",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.92089711805366",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2008",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "11.2706652380847",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2007",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.74390639021647",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2006",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.54498591605033",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2005",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.4936853461953",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2004",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "3.63228004956625",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2003",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.71259247474351",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2002",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.83299389002049",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2001",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.77220437351016",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "ARB",
+      "year": "2000",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.85379035325277",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "CSS",
+      "year": "2025",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "1.10879778651364",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "CSS",
+      "year": "2024",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "2.73620751873312",
+      "reason": "aggregate or unrecognised entity code"
+    },
+    {
+      "sourceId": "world-bank-wdi",
+      "entity": "CSS",
+      "year": "2023",
+      "field": "FP.CPI.TOTL.ZG",
+      "value": "4.10449281822016",
+      "reason": "aggregate or unrecognised entity code"
     }
   ]
 }

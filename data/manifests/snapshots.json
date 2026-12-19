@@ -2,7 +2,7 @@
   "owid-co2": {
     "sourceId": "owid-co2",
     "status": "ingested",
-    "retrievedAt": "2026-12-19T03:53:13.448Z",
+    "retrievedAt": "2026-12-19T07:34:32.668Z",
     "dir": "owid-co2/2026-12-19",
     "files": [
       {
@@ -23,7 +23,7 @@
   "owid-energy": {
     "sourceId": "owid-energy",
     "status": "ingested",
-    "retrievedAt": "2026-12-19T03:53:14.325Z",
+    "retrievedAt": "2026-12-19T07:34:32.849Z",
     "dir": "owid-energy/2026-12-19",
     "files": [
       {
@@ -43,18 +43,122 @@
   },
   "world-bank-wdi": {
     "sourceId": "world-bank-wdi",
-    "status": "blocked",
-    "retrievedAt": null,
-    "dir": null,
-    "files": [],
-    "detail": "Blocked on 2026-12-19: Host unreachable from this environment (network policy or outage): api.worldbank.org — fetch failed"
+    "status": "ingested",
+    "retrievedAt": "2026-12-19T07:58:29.294Z",
+    "dir": "world-bank-wdi/2026-12-19",
+    "files": [
+      {
+        "name": "FP.CPI.TOTL.ZG.json",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json",
+        "bytes": 1598338,
+        "sha256": "b2c0b380c7d2b9ee1f63d92e468f5fe31e891b92c5eb18acc3eaccce53454000"
+      },
+      {
+        "name": "NY.GDP.MKTP.CD.json",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json",
+        "bytes": 1465108,
+        "sha256": "03f91876c2f0ed0f4a52437d9d57d0733c1dfd5b3ebfcd6b2bced6fea6c6882b"
+      },
+      {
+        "name": "NY.GDP.MKTP.KD.ZG.json",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json",
+        "bytes": 1517084,
+        "sha256": "8a6fb213fa0b2758357d76a7ccb153f4dde08d81b6e7840cba3cc1a0aea881e2"
+      },
+      {
+        "name": "NY.GDP.MKTP.PP.CD.json",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.PP.CD?format=json",
+        "bytes": 1604295,
+        "sha256": "4f5d154932d15af5ee62521d9fe4a72835701730b5636d3ee151c025ffb3da55"
+      },
+      {
+        "name": "NY.GDP.PCAP.CD.json",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json",
+        "bytes": 1544261,
+        "sha256": "ff293caa1f19cbc97700b38a1297b62ca0bcf1dedb5a919a64d02fd062810146"
+      }
+    ],
+    "detail": "5 of 25 series via World Bank Indicators API v2; not retrieved this run: SL.UEM.TOTL.ZS, NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NE.TRD.GNFS.ZS, BX.KLT.DINV.WD.GD.ZS, EG.ELC.ACCS.ZS, EG.FEC.RNEW.ZS, SP.URB.TOTL.IN.ZS, SP.DYN.LE00.IN, SP.DYN.TFRT.IN, SP.POP.DPND, SP.POP.0014.TO, SP.POP.1564.TO, SP.POP.65UP.TO, EN.POP.DNST, IT.NET.USER.ZS, IT.CEL.SETS.P2, IT.NET.BBND.P2, GB.XPD.RSDV.GD.ZS, AG.LND.FRST.ZS."
   },
   "un-comtrade": {
     "sourceId": "un-comtrade",
-    "status": "blocked",
-    "retrievedAt": null,
-    "dir": null,
-    "files": [],
-    "detail": "Blocked on 2026-12-19: Host unreachable from this environment (network policy or outage): comtradeapi.un.org — fetch failed"
+    "status": "ingested",
+    "retrievedAt": "2026-12-19T07:36:23.435Z",
+    "dir": "un-comtrade/2026-12-19",
+    "files": [
+      {
+        "name": "USA-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 422465,
+        "sha256": "18ce21be4322e0b0683977c9fedbaa9ca50076ee688a55e6cc4814939f1737f9"
+      },
+      {
+        "name": "CHN-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 407869,
+        "sha256": "83a3cb8586236fdf977c1ff1850fa7da8e3b394c6f01fc31ebcf5341e799cc00"
+      },
+      {
+        "name": "DEU-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 435476,
+        "sha256": "39956a6a210aa27134c9b7b8d3575049ba56ee56ed97a93448601bbf01e9f43f"
+      },
+      {
+        "name": "JPN-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 411426,
+        "sha256": "3842f1f885f66457a84e2c64e48a326b4200f7ccc0bcce5ef242e0b1825704ab"
+      },
+      {
+        "name": "IND-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 413663,
+        "sha256": "76ab706d0815593a1ecfb75301e1419daff3efc70a1d836aa66c50f569141f57"
+      },
+      {
+        "name": "GBR-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 442332,
+        "sha256": "91b47390900e042f1ed8497eb7a13f147977f351f19b4fcc8a3fe604bcda6c95"
+      },
+      {
+        "name": "FRA-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 439625,
+        "sha256": "428b3c10349404716b3874bfb24531f594db31b828a13589daf5f40b74b5ecea"
+      },
+      {
+        "name": "BRA-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 429504,
+        "sha256": "439d59ede26f66f3fb6255c08c6b0a23efe1e987976abcb08de13f627d1c4687"
+      },
+      {
+        "name": "KOR-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 430467,
+        "sha256": "590845836a638f4de5f31ccb4595f556802a8ab34273b5cf9ecd5226b09981c2"
+      },
+      {
+        "name": "ZAF-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 429071,
+        "sha256": "24ac48c497e4684117f72d0a6cb98c5afeb437cff7ae3b4d28220a44369c47a1"
+      },
+      {
+        "name": "IDN-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 425338,
+        "sha256": "92647c0a2b01e92f55c4065b23336f9b79ebb5daf28551ad0dd66aa2d95f0e2a"
+      },
+      {
+        "name": "MEX-2024.json",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=484&period=2024&flowCode=X,M&cmdCode=TOTAL&includeDesc=true",
+        "bytes": 355280,
+        "sha256": "a97e30229f23a54debdbfc370b6bceeddacbdd87d27e42d34a8f1bef183f4cc6"
+      }
+    ],
+    "detail": "12 reporter files, period 2024."
   }
 }

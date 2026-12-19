@@ -10,7 +10,7 @@ import path from "node:path";
 import { INDICATORS, type IndicatorDef } from "../../src/lib/data/indicator-registry";
 
 /** Bump when normalisation or derivation logic changes in a way that alters published values. */
-export const PIPELINE_VERSION = "1.1.0";
+export const PIPELINE_VERSION = "1.2.2";
 import {
   CatalogSchema,
   CountryArtifactSchema,
@@ -19,6 +19,8 @@ import {
   InstitutionSchema,
   MembershipSchema,
   SCHEMA_VERSION,
+  TradeFlowsArtifactSchema,
+  type BilateralFlow,
   type CatalogIndicator,
   type Coverage,
   type Source,
@@ -179,7 +181,7 @@ async function main() {
   await rm(staging, { recursive: true, force: true });
   // The release id covers both the input snapshots and the transformation rules (pipeline version
   // + indicator registry), so changing either produces a new id and invalidates cached artifacts.
-  const snapshotChecksum = sha256(JSON.stringify({ pipeline: PIPELINE_VERSION, registry: INDICATORS, institutions: [INSTITUTIONS, MEMBERSHIPS], inputs: Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256)) }));
+  const snapshotChecksum = sha256(JSON.stringify({ pipeline: PIPELINE_VERSION, publishComtrade: process.env.TELLURIVIA_PUBLISH_COMTRADE === "1", registry: INDICATORS, institutions: [INSTITUTIONS, MEMBERSHIPS], inputs: Object.values(snapshots).flatMap((s) => s.files.map((f) => f.sha256)) }));
   const builtAt = new Date().toISOString();
   const releaseId = `${builtAt.slice(0, 10)}.${snapshotChecksum.slice(0, 8)}`;
   const checksums: Record<string, string> = {};
@@ -272,6 +274,78 @@ async function main() {
     if (!entityIds.has(mm.entityId)) throw new Error(`Membership references unknown entity ${mm.entityId}`);
   }
 
+  // ── UN Comtrade bilateral flows ──
+  // Published only when TELLURIVIA_PUBLISH_COMTRADE=1, i.e. after the product owner has accepted the
+  // redistribution basis (see docs/data/sources.md). Otherwise flows are parsed and counted, not written.
+  const publishComtrade = process.env.TELLURIVIA_PUBLISH_COMTRADE === "1";
+  const ctSnap = snapshots["un-comtrade"];
+  let comtradeNote: string | null = null;
+  let bilateralFlows = 0;
+  if (ctSnap?.status === "ingested" && ctSnap.dir) {
+    const flows: BilateralFlow[] = [];
+    const totals: Record<string, { export: number | null; import: number | null }> = {};
+    const reporters = new Set<string>();
+    let period = 0;
+    for (const f of ctSnap.files) {
+      const body = await readFile(path.join(RAW_DIR, ctSnap.dir, f.name));
+      if (sha256(body) !== f.sha256) throw new Error(`Checksum mismatch for ${f.name}`);
+      const json = JSON.parse(body.toString("utf8")) as { error?: string; data?: Record<string, unknown>[] };
+      if (json.error) throw new Error(`Comtrade error payload in ${f.name}: ${json.error}`);
+      for (const r of json.data ?? []) {
+        // Keep only the plain total-trade view: commodity TOTAL, no second partner, all customs procedures and modes.
+        if (r.cmdCode !== "TOTAL" || r.partner2Code !== 0 || r.customsCode !== "C00" || r.motCode !== 0) continue;
+        const reporter = byIso3.get(String(r.reporterISO))?.id;
+        if (!reporter) {
+          reject({ sourceId: "un-comtrade", entity: String(r.reporterISO), year: String(r.refYear), field: "reporterISO", value: String(r.reporterDesc), reason: "unrecognised reporter" });
+          continue;
+        }
+        const direction = r.flowCode === "X" ? "export" : r.flowCode === "M" ? "import" : null;
+        if (!direction) continue; // re-exports/re-imports are out of scope
+        const value = typeof r.primaryValue === "number" && Number.isFinite(r.primaryValue) && r.primaryValue >= 0 ? roundTo(r.primaryValue, 0) : null;
+        period = Number(r.refYear);
+        reporters.add(reporter);
+        if (r.partnerCode === 0) {
+          totals[reporter] ??= { export: null, import: null };
+          totals[reporter][direction] = value;
+          continue;
+        }
+        const partner = byIso3.get(String(r.partnerISO))?.id;
+        if (!partner) {
+          reject({ sourceId: "un-comtrade", entity: String(r.partnerISO), year: String(r.refYear), field: "partnerISO", value: String(r.partnerDesc), reason: "partner is an area/aggregate or unrecognised (e.g. 'Areas, nes')" });
+          continue;
+        }
+        if (partner === reporter) {
+          reject({ sourceId: "un-comtrade", entity: String(r.partnerISO), year: String(r.refYear), field: "partnerISO", value: String(r.partnerDesc), reason: "partner equals reporter (own goods returned); not a bilateral flow" });
+          continue;
+        }
+        flows.push({
+          reporter,
+          partner,
+          direction,
+          period,
+          classification: String(r.classificationCode ?? "HS"),
+          commodityCode: "TOTAL",
+          value,
+          currency: "USD",
+          valuation: direction === "export" ? (r.fobvalue != null ? "FOB" : "unknown") : r.cifvalue != null ? "CIF" : "unknown",
+          sourceId: "un-comtrade",
+          // Values are the reporter's declared trade values. Comtrade's legacy estimation flags (2/4/6)
+          // concern quantity / net weight only, and `isReported=false` marks UNSD's TOTAL aggregation of
+          // reported commodity lines — neither means the value itself was estimated.
+          status: "observed",
+        });
+      }
+    }
+    flows.sort((a, b) => a.reporter.localeCompare(b.reporter) || a.direction.localeCompare(b.direction) || (b.value ?? -1) - (a.value ?? -1));
+    if (publishComtrade) {
+      const artifact = TradeFlowsArtifactSchema.parse({ schemaVersion: SCHEMA_VERSION, releaseId, period, classification: "HS", attribution: "Source: UN Comtrade", reporters: [...reporters].sort(), totals, flows });
+      checksums["trade/flows.json"] = await writeJson(path.join(staging, "trade", "flows.json"), artifact);
+      bilateralFlows = flows.length;
+    } else {
+      comtradeNote = `Acquired ${flows.length} reporter-partner records for ${reporters.size} reporters (${period}); not published in this release pending confirmation of UN Comtrade redistribution terms.`;
+    }
+  }
+
   const sources: Source[] = SOURCES.map((s) => {
     const snap = snapshots[s.id];
     const pinned = s.id === "natural-earth" || s.id === "mledoze-countries" || s.id === "tellurivia-editorial";
@@ -292,7 +366,7 @@ async function main() {
             retrievedAt: snap?.retrievedAt ?? null,
             checksumSha256: snap?.files?.[0]?.sha256 ?? null,
             snapshotUrl: snap?.files?.[0]?.url ?? null,
-            detail: snap?.detail ?? "No acquisition attempted yet. Run `pnpm data:fetch`.",
+            detail: (s.id === "un-comtrade" && comtradeNote ? `${snap?.detail ?? ""} ${comtradeNote}`.trim() : snap?.detail) ?? "No acquisition attempted yet. Run `pnpm data:fetch`.",
           },
     };
   });
@@ -309,7 +383,7 @@ async function main() {
       countriesWithData: countriesWithData.size,
       observations,
       rejectedRows: Object.values(rejectCounts).reduce((a, b) => a + b, 0),
-      bilateralFlows: 0,
+      bilateralFlows,
       memberships: MEMBERSHIPS.length,
     },
     checksums: {},

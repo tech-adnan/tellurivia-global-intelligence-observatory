@@ -40,5 +40,75 @@
       "bilateralFlows": 0,
       "memberships": 130
     }
+  },
+  {
+    "releaseId": "2026-12-19.149fb12d",
+    "builtAt": "2026-12-19T07:59:06.337Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 40,
+      "entities": 251,
+      "countriesWithData": 235,
+      "observations": 194022,
+      "rejectedRows": 5939,
+      "bilateralFlows": 0,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.1bcaf782",
+    "builtAt": "2026-12-19T08:01:39.568Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 40,
+      "entities": 251,
+      "countriesWithData": 235,
+      "observations": 194022,
+      "rejectedRows": 6018,
+      "bilateralFlows": 5231,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.12608109",
+    "builtAt": "2026-12-19T08:02:35.940Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 40,
+      "entities": 251,
+      "countriesWithData": 235,
+      "observations": 194022,
+      "rejectedRows": 6025,
+      "bilateralFlows": 5224,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.4cd58277",
+    "builtAt": "2026-12-19T08:04:00.820Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 40,
+      "entities": 251,
+      "countriesWithData": 235,
+      "observations": 194022,
+      "rejectedRows": 6025,
+      "bilateralFlows": 5224,
+      "memberships": 130
+    }
+  },
+  {
+    "releaseId": "2026-12-19.9dc044f9",
+    "builtAt": "2026-12-19T08:06:20.468Z",
+    "counts": {
+      "indicatorsRegistered": 60,
+      "indicatorsAvailable": 40,
+      "entities": 251,
+      "countriesWithData": 235,
+      "observations": 194022,
+      "rejectedRows": 6025,
+      "bilateralFlows": 0,
+      "memberships": 130
+    }
   }
 ]

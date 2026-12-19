@@ -36,16 +36,17 @@ Next.js 16 static export (280 HTML files), React 19, TypeScript strict, Tailwind
 
 ## Challenges and trade-offs
 
-- **Blocked sources.** World Bank and UN Comtrade were unreachable from the build environment. Rather than fill gaps from secondary sources, the adapters were kept, their indicators registered, and the UI shows them as pending. The product is narrower in v1.0 but nothing in it is invented.
+- **Blocked sources.** World Bank and UN Comtrade were unreachable from the build environment. Rather than fill gaps from secondary sources, the adapters were kept, their indicators registered, and the UI shows them as pending. When access was granted, five World Bank series and the Comtrade extract were ingested without code changes to the product; the World Bank API then failed upstream, so the fetcher was hardened to keep partial progress. The product is narrower than planned, but nothing in it is invented.
 - **Upstream format drift.** OWID's current CSVs publish the World row without an ISO code, which silently removed the World aggregate. An integration test now asserts it is present.
+- **Licensing before publishing.** UN Comtrade's legacy licence and its current help-centre guidance differ on redistribution, so the trade view ships behind a build switch and the decision is the product owner's.
 - **Implausible zeros.** Some territories show 0 TWh primary energy upstream. A `strictlyPositive` rule rejects these as unrecorded rather than publishing them.
 - **Page weight.** Prerendering 250 profiles initially embedded each profile's full series twice (HTML + RSC payload), ≈650 KB per page. Moving series loading to the client cut it to ≈190 KB.
 - **Static hosting vs CSP.** Without a server there are no nonces, so `script-src 'unsafe-inline'` is a documented exception; everything else is same-origin.
 
 ## Results (measured, not projected)
 
-- 35 live indicators, 231 entities, 167,879 observations; 25 indicators pending.
-- 48 unit/integration and 61 end-to-end/accessibility tests passing; axe reports no serious/critical issues on 7 key routes.
+- 40 live indicators, 235 entities, 194,022 observations; 20 indicators pending a World Bank API outage; 5,224 Comtrade flows acquired and held back pending a licence decision.
+- 50 unit/integration and 63 end-to-end/accessibility tests passing; axe reports no serious/critical issues on 8 key routes.
 - Landing LCP 0.76 s under a throttled profile in the test container; explorer 5.5 s (identified for improvement).
 - No deployment, user numbers or testimonials exist yet.
 

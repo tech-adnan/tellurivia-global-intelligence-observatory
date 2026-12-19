@@ -22,7 +22,7 @@ NEXT_PUBLIC_TELLURIVIA_SITE_URL=https://example.com NEXT_PUBLIC_TELLURIVIA_RELEA
 
 Without `NEXT_PUBLIC_TELLURIVIA_SITE_URL`, `robots.txt` disallows all crawling and canonical tags are omitted — safe for previews.
 
-The output is `out/` (≈54 MB, 280 HTML files plus `/data` JSON and `/_next/static` assets).
+The output is `out/` (≈57 MB, 280 HTML files plus `/data` JSON and `/_next/static` assets).
 
 ## 2. Upload
 

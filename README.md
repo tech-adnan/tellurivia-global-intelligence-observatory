@@ -19,7 +19,7 @@ An interactive global intelligence observatory for understanding the relationshi
 | Area | Route | Notes |
 |---|---|---|
 | Landing | `/` | Live globe, domain overview, proof points computed from the data release |
-| Global explorer | `/explore/` | three.js globe (three-globe) with a d3 2D map fallback, 35 live indicators, year playback, rankings, shareable URLs |
+| Global explorer | `/explore/` | three.js globe (three-globe) with a d3 2D map fallback, 40 live indicators, year playback, rankings, shareable URLs |
 | System domains | `/systems/`, `/systems/[domain]/` | Six domains, with honest "pending acquisition" states where a source was unavailable |
 | Country profiles | `/countries/`, `/countries/[iso3]/` | 250 profiles, latest observations with year and status, history charts, CSV/JSON export |
 | Compare | `/compare/` | 2–4 entities, latest-available or common-year snapshot, history chart and table |
@@ -30,7 +30,7 @@ An interactive global intelligence observatory for understanding the relationshi
 | Data catalog | `/data/` | All 60 registered indicators, sources, licences, coverage, transformations, CSV download |
 | Methodology, about, privacy, terms | | Describe actual behaviour; no tracking, no cookies, no accounts |
 
-Data status for this release (from `docs/data/coverage-report.md`): **35 of 60** registered indicators are published (Our World in Data CO₂ and energy datasets, CC BY 4.0), covering 231 entities and 167,879 observations from 2000 onward. World Bank WDI and UN Comtrade were **blocked from the build environment**, so their 25 indicators and bilateral trade flows are registered but shown as *pending acquisition* — nothing is substituted or estimated in their place.
+Data status for this release (from `docs/data/coverage-report.md`): **40 of 60** registered indicators are published, covering 235 entities and 194,022 observations from 2000 onward. Sources: Our World in Data CO₂ and energy datasets (CC BY 4.0) and five World Bank WDI series (GDP in current US$ and PPP, GDP per capita, GDP growth, inflation; CC BY 4.0). The remaining 20 World Bank series could not be retrieved because the World Bank API was returning errors for every uncached query on 2026-12-19; they are shown as *pending acquisition*. UN Comtrade 2024 flows for 12 reporters (5,224 records) have been acquired and a trade view is built, but they are **not published** until the redistribution basis is confirmed (`TELLURIVIA_PUBLISH_COMTRADE=1`). Nothing is substituted or estimated in place of missing data.
 
 ## Quick start
 

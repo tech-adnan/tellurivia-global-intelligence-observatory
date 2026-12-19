@@ -176,6 +176,20 @@ export const BilateralFlowSchema = z.object({
 });
 export type BilateralFlow = z.infer<typeof BilateralFlowSchema>;
 
+/** Published bilateral trade extract: reporter-side records only (no mirror merging). */
+export const TradeFlowsArtifactSchema = z.object({
+  schemaVersion: z.string(),
+  releaseId: z.string(),
+  period: z.number().int(),
+  classification: z.string(),
+  attribution: z.string(),
+  reporters: z.array(z.string()),
+  /** Reporter totals with all partners ("World"), as reported. */
+  totals: z.record(z.string(), z.object({ export: z.number().nonnegative().nullable(), import: z.number().nonnegative().nullable() })),
+  flows: z.array(BilateralFlowSchema),
+});
+export type TradeFlowsArtifact = z.infer<typeof TradeFlowsArtifactSchema>;
+
 export const InstitutionSchema = z.object({
   id: z.string(),
   name: z.string(),

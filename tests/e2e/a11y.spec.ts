@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PAGES = ["/", "/explore/?webgl=off", "/countries/ind/", "/compare/", "/scenarios/", "/data/", "/methodology/"];
+const PAGES = ["/", "/explore/?webgl=off", "/countries/ind/", "/compare/", "/relationships/?c=ind", "/scenarios/", "/data/", "/methodology/"];
 
 for (const route of PAGES) {
   test(`no serious or critical axe violations on ${route}`, async ({ page }) => {

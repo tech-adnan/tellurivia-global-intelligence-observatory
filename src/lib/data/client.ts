@@ -8,6 +8,8 @@ import {
   CatalogSchema,
   CountryArtifactSchema,
   IndicatorSeriesArtifactSchema,
+  TradeFlowsArtifactSchema,
+  type TradeFlowsArtifact,
   type Catalog,
   type CountryArtifact,
   type Entity,
@@ -57,6 +59,7 @@ export const loadCountry = (id: string, signal?: AbortSignal): Promise<CountryAr
   getJson(`/data/countries/${encodeURIComponent(id)}.json`, (x) => CountryArtifactSchema.parse(x), signal);
 export const loadInstitutions = (signal?: AbortSignal): Promise<{ institutions: Institution[]; memberships: Membership[] }> =>
   getJson("/data/institutions.json", (x) => x as { institutions: Institution[]; memberships: Membership[] }, signal);
+export const loadTradeFlows = (signal?: AbortSignal): Promise<TradeFlowsArtifact> => getJson("/data/trade/flows.json", (x) => TradeFlowsArtifactSchema.parse(x), signal);
 export const loadTopology = (res: "50m" | "110m", signal?: AbortSignal): Promise<Topology> =>
   getJson(`/data/geo/countries-${res}.json`, (x) => x as Topology, signal);
 

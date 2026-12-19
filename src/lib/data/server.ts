@@ -8,6 +8,8 @@ import {
   CatalogSchema,
   CountryArtifactSchema,
   IndicatorSeriesArtifactSchema,
+  TradeFlowsArtifactSchema,
+  type TradeFlowsArtifact,
   type Catalog,
   type CountryArtifact,
   type Entity,
@@ -63,4 +65,9 @@ export function getInstitutions(): { institutions: Institution[]; memberships: M
 
 export function getIndicatorMeta(id: string) {
   return getCatalog().indicators.find((i) => i.id === id);
+}
+
+/** Published bilateral trade extract, or null when this release publishes none. */
+export function getTradeFlows(): TradeFlowsArtifact | null {
+  return load("trade", () => (existsSync(path.join(DATA, "trade/flows.json")) ? TradeFlowsArtifactSchema.parse(readJson("trade/flows.json")) : null));
 }

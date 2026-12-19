@@ -3,7 +3,7 @@
  * Records checksums and acquisition status in data/manifests/snapshots.json.
  * A failed or blocked acquisition never overwrites the last-known-good snapshot record.
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { INDICATORS } from "../../src/lib/data/indicator-registry";
 import { SOURCES } from "./sources";
@@ -12,10 +12,10 @@ import {
   exists,
   fetchWithRetry,
   FetchBlockedError,
-  pool,
   RAW_DIR,
   readJson,
   sha256,
+  sleep,
   SNAPSHOT_MANIFEST,
   type SnapshotRecord,
   writeJson,
@@ -53,35 +53,79 @@ async function fetchFiles(sourceId: string): Promise<SnapshotRecord> {
   return { sourceId, status: "ingested", retrievedAt: new Date().toISOString(), dir: path.relative(RAW_DIR, dir), files, detail: "Downloaded from official repository." };
 }
 
-async function fetchWorldBank(): Promise<SnapshotRecord> {
+async function fetchWorldBank(prev: SnapshotRecord | undefined): Promise<SnapshotRecord> {
   const dir = path.join(RAW_DIR, "world-bank-wdi", today);
   await ensureDir(dir);
   const codes = INDICATORS.filter((d) => d.sourceId === "world-bank-wdi").map((d) => d.sourceField);
   const endYear = new Date().getUTCFullYear();
   const files: SnapshotRecord["files"] = [];
+  const failed: string[] = [];
   // Probe once so a blocked host fails fast instead of retrying every series.
   await probe("https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json");
-  await pool(codes, 3, async (code) => {
+
+  // A series already downloaded today (e.g. by an interrupted run) is reused after a checksum check,
+  // so retries only hit the API for what is still missing.
+  const reusable = new Map((prev?.dir === path.relative(RAW_DIR, dir) ? prev.files : []).map((f) => [f.name, f]));
+
+  const fetchSeries = async (code: string) => {
+    const name = `${code}.json`;
+    const prior = reusable.get(name);
+    if (await exists(path.join(dir, name))) {
+      const body = await readFile(path.join(dir, name), "utf8");
+      // Reuse a complete series written earlier today: either recorded in the manifest with the same
+      // checksum, or written by a run that later failed (file is only written after all pages arrived).
+      const parsed = (() => { try { return JSON.parse(body) as { code?: string; observations?: unknown[] }; } catch { return null; } })();
+      if ((prior && sha256(body) === prior.sha256) || (!prior && parsed?.code === code && Array.isArray(parsed.observations))) {
+        files.push(prior ?? { name, url: `https://api.worldbank.org/v2/country/all/indicator/${encodeURIComponent(code)}?format=json`, bytes: body.length, sha256: sha256(body) });
+        console.log(`  ↺ ${code} (reused from earlier run today)`);
+        return;
+      }
+    }
     const pages: unknown[] = [];
     let page = 1;
     let totalPages = 1;
     do {
-      const url = `https://api.worldbank.org/v2/country/all/indicator/${encodeURIComponent(code)}?format=json&per_page=20000&date=${YEAR_MIN}:${endYear}&page=${page}`;
-      const json = JSON.parse((await fetchWithRetry(url)).toString("utf8"));
+      const url = `https://api.worldbank.org/v2/country/all/indicator/${encodeURIComponent(code)}?format=json&per_page=2000&date=${YEAR_MIN}:${endYear}&page=${page}`;
+      const json = JSON.parse((await fetchWithRetry(url, { retries: 5 })).toString("utf8"));
       if (!Array.isArray(json) || json.length < 2) throw new Error(`Unexpected WB payload for ${code}: ${JSON.stringify(json).slice(0, 200)}`);
       totalPages = json[0].pages ?? 1;
       pages.push(...json[1]);
       page++;
+      await sleep(400); // be gentle with the API between pages
     } while (page <= totalPages);
     const metaUrl = `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json`;
     const meta = JSON.parse((await fetchWithRetry(metaUrl)).toString("utf8"));
     const body = JSON.stringify({ code, retrievedAt: new Date().toISOString(), meta: meta?.[1]?.[0] ?? null, observations: pages });
-    const name = `${code}.json`;
     await writeFile(path.join(dir, name), body);
     files.push({ name, url: metaUrl.replace("/indicator/", "/country/all/indicator/"), bytes: body.length, sha256: sha256(body) });
     console.log(`  ✓ ${code} (${pages.length} rows)`);
-  });
-  return { sourceId: "world-bank-wdi", status: "ingested", retrievedAt: new Date().toISOString(), dir: path.relative(RAW_DIR, dir), files, detail: `${files.length} series via World Bank Indicators API v2.` };
+  };
+
+  // Sequential with a pause: the API's edge returns 502 under bursts of "all countries" queries.
+  // Circuit breaker: after 3 consecutive failures the API is treated as down for this run.
+  let consecutive = 0;
+  for (const code of codes) {
+    if (consecutive >= 3) {
+      failed.push(code);
+      continue;
+    }
+    try {
+      await fetchSeries(code);
+      consecutive = 0;
+    } catch (err) {
+      failed.push(code);
+      consecutive++;
+      console.log(`  ✗ ${code}: ${(err as Error).message}`);
+    }
+    await sleep(1500);
+  }
+  if (consecutive >= 3) console.log(`  ⏸ Stopped after 3 consecutive failures; ${failed.length} series not retrieved this run.`);
+  if (files.length === 0) throw new Error(`All ${codes.length} World Bank series failed (first: ${failed[0]}).`);
+  files.sort((a, b) => a.name.localeCompare(b.name));
+  const detail = failed.length
+    ? `${files.length} of ${codes.length} series via World Bank Indicators API v2; not retrieved this run: ${failed.join(", ")}.`
+    : `${files.length} series via World Bank Indicators API v2.`;
+  return { sourceId: "world-bank-wdi", status: "ingested", retrievedAt: new Date().toISOString(), dir: path.relative(RAW_DIR, dir), files, detail };
 }
 
 /**
@@ -113,7 +157,7 @@ async function main() {
   const jobs: [string, () => Promise<SnapshotRecord>][] = [
     ["owid-co2", () => fetchFiles("owid-co2")],
     ["owid-energy", () => fetchFiles("owid-energy")],
-    ["world-bank-wdi", fetchWorldBank],
+    ["world-bank-wdi", () => fetchWorldBank(manifest["world-bank-wdi"])],
     ["un-comtrade", fetchComtrade],
   ];
   for (const [id, job] of jobs) {

@@ -75,6 +75,21 @@ test.describe("relationships", () => {
   });
 });
 
+test.describe("bilateral trade", () => {
+  test("shows trade flows when published, otherwise an honest coverage disclosure", async ({ page }) => {
+    await page.goto("/relationships/?c=deu");
+    const heading = page.locator("#trade-h");
+    await expect(heading).toBeVisible();
+    if ((await heading.textContent())?.includes("coverage disclosure")) {
+      await expect(page.getByText(/No bilateral flows are published/)).toBeVisible();
+    } else {
+      await page.getByRole("button", { name: "Imports from partners" }).click();
+      await expect(page.getByRole("button", { name: "Imports from partners" })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByText("Source: UN Comtrade", { exact: false }).first()).toBeVisible();
+    }
+  });
+});
+
 test.describe("timeline", () => {
   test("playback advances and pauses", async ({ page }) => {
     await page.goto("/timeline/");
